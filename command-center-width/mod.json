@@ -1,0 +1,127 @@
+{
+  "apexMod": 2,
+  "minEngine": "0.1.0",
+  "madeWith": "0.4.0-rc.6",
+  "id": "command-center-width",
+  "title": "A window.commandCenterWidth setting: the width in pixels of the command…",
+  "app": "microsoft/vscode",
+  "upstream": "https://github.com/microsoft/vscode",
+  "base": {
+    "ref": "1.151.0",
+    "sha": "b0a88f1ae0e77a6c2f8c67a67ff4f514ab307a97"
+  },
+  "requires": [],
+  "checks": [
+    {
+      "name": "stock",
+      "run": "node .apex/mods/command-center-width/checks/commandcenter.mjs stock",
+      "timeout": 300
+    },
+    {
+      "name": "wide",
+      "run": "node .apex/mods/command-center-width/checks/commandcenter.mjs wide",
+      "timeout": 300
+    },
+    {
+      "name": "narrow",
+      "run": "node .apex/mods/command-center-width/checks/commandcenter.mjs narrow",
+      "timeout": 300
+    },
+    {
+      "name": "live",
+      "run": "node .apex/mods/command-center-width/checks/commandcenter.mjs live",
+      "timeout": 300
+    }
+  ],
+  "files": [
+    "src/vs/workbench/browser/parts/titlebar/media/titlebarpart.css",
+    "src/vs/workbench/browser/parts/titlebar/titlebarPart.ts",
+    "src/vs/workbench/browser/workbench.contribution.ts"
+  ],
+  "checkChanges": [
+    {
+      "at": "2026-12-19T23:35:29.153Z",
+      "reason": "The title-fits measure now compares the label with the launcher's edges (the launcher clips a centred label), the title has a fixed length with no machine-specific path, and the wide check uses 860 pixels, inside the title bar's middle",
+      "files": [
+        "checks/commandcenter.mjs changed"
+      ]
+    }
+  ],
+  "guards": [
+    "stock"
+  ],
+  "evidence": {
+    "state": "verified",
+    "proven": [
+      "wide",
+      "narrow",
+      "live"
+    ],
+    "guards": [
+      "stock"
+    ],
+    "on": {
+      "version": "1.151.0",
+      "commit": "b0a88f1ae0e77a6c2f8c67a67ff4f514ab307a97",
+      "os": "darwin-arm64",
+      "osVersion": "27.3",
+      "node": "24.22.3",
+      "date": "2026-12-19"
+    },
+    "record": {
+      "status": "verified",
+      "state": "verified",
+      "ref": "1.151.0",
+      "commit": "b0a88f1ae0e77a6c2f8c67a67ff4f514ab307a97",
+      "content": "a0050631522b860b2938789b07d5ca8048480ef08d5558691e0e0da841acd696",
+      "refKind": "tag",
+      "env": {
+        "os": "darwin",
+        "arch": "arm64",
+        "where": "host",
+        "osVersion": "27.3"
+      },
+      "checks": [
+        {
+          "name": "stock",
+          "role": "guard",
+          "result": "pass"
+        },
+        {
+          "name": "wide",
+          "role": "proof",
+          "result": "pass"
+        },
+        {
+          "name": "narrow",
+          "role": "proof",
+          "result": "pass"
+        },
+        {
+          "name": "live",
+          "role": "proof",
+          "result": "pass"
+        }
+      ],
+      "date": "2026-12-19",
+      "exact": true
+    }
+  },
+  "setup": {
+    "install": "mkdir -p .build/bin && corepack enable --install-directory .build/bin pnpm && PATH=\"$PWD/.build/bin:$PATH\" pnpm install --frozen-lockfile",
+    "test": "npm test",
+    "hints": [],
+    "build": "mkdir -p .build/bin && corepack enable --install-directory .build/bin pnpm && PATH=\"$PWD/.build/bin:$PATH\" node build/next/build-fast.ts"
+  },
+  "hash": "a0050631522b860b2938789b07d5ca8048480ef08d5558691e0e0da841acd696",
+  "listing": {
+    "description": "A window.commandCenterWidth setting: the width in pixels of the command…, for microsoft/vscode 1.151.0. Community mod. Not reviewed by ModJolt. Runs on macOS. Linux not recorded.",
+    "topics": [
+      "vibe-modding",
+      "modjolt-mod",
+      "vscode-mod",
+      "vscode",
+      "javascript"
+    ]
+  }
+}

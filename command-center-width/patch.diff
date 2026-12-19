@@ -1,0 +1,90 @@
+diff --git a/src/vs/workbench/browser/parts/titlebar/media/titlebarpart.css b/src/vs/workbench/browser/parts/titlebar/media/titlebarpart.css
+index 87f5c5df74af6336201096860e8412a386695dd5..838622863b8de5840b0f87772d7332f2cce62bbf 100644
+--- a/src/vs/workbench/browser/parts/titlebar/media/titlebarpart.css
++++ b/src/vs/workbench/browser/parts/titlebar/media/titlebarpart.css
+@@ -179,8 +179,9 @@
+ 	margin: 0 6px;
+ 	border-radius: var(--vscode-cornerRadius-medium);
+ 	height: 22px;
+-	width: 38vw;
+-	max-width: 600px;
++	/* window.commandCenterWidth sets these (titlebarPart.ts) */
++	width: var(--command-center-width, 38vw);
++	max-width: var(--command-center-max-width, 600px);
+ }
+ 
+ .monaco-workbench .part.titlebar > .titlebar-container > .titlebar-center > .window-title > .command-center .action-item.command-center-center .action-item.command-center-quick-pick {
+@@ -188,7 +189,7 @@
+ 	justify-content: start;
+ 	overflow: hidden;
+ 	margin: auto;
+-	max-width: 600px;
++	max-width: var(--command-center-max-width, 600px);
+ }
+ 
+ .monaco-workbench .part.titlebar > .titlebar-container > .titlebar-center > .window-title > .command-center .action-item.command-center-center .action-item.command-center-quick-pick .search-icon {
+diff --git a/src/vs/workbench/browser/parts/titlebar/titlebarPart.ts b/src/vs/workbench/browser/parts/titlebar/titlebarPart.ts
+index c274822a78ac36227bdd5600fddf2c8f16fa7aac..a1db6397fbc384b2c9891dc19f6f15b1aa874da3 100644
+--- a/src/vs/workbench/browser/parts/titlebar/titlebarPart.ts
++++ b/src/vs/workbench/browser/parts/titlebar/titlebarPart.ts
+@@ -59,6 +59,8 @@ import { IsCompactTitleBarContext, TitleBarVisibleContext } from '../../../commo
+ import { ServiceCollection } from '../../../../platform/instantiation/common/serviceCollection.js';
+ import { WORKBENCH_MENU_MOTION_CLASS, workbenchMenuCloseAnimation } from '../../actions/menuMotion.js';
+ 
++const COMMAND_CENTER_WIDTH_SETTING = 'window.commandCenterWidth';
++
+ export interface ITitleVariable {
+ 	readonly name: string;
+ 	readonly contextKey: string;
+@@ -403,6 +405,24 @@ export class BrowserTitlebarPart extends Part implements ITitlebarPart {
+ 		if (event.affectsConfiguration(LayoutSettings.COMMAND_CENTER)) {
+ 			this.recreateTitle();
+ 		}
++		if (event.affectsConfiguration(COMMAND_CENTER_WIDTH_SETTING)) {
++			this.updateCommandCenterWidth();
++		}
++	}
++
++	/**
++	 * The width of the command launcher from `window.commandCenterWidth`, through CSS variables that
++	 * titlebarpart.css reads: unset (0) keeps its default width.
++	 */
++	private updateCommandCenterWidth(): void {
++		const width = this.configurationService.getValue<number>(COMMAND_CENTER_WIDTH_SETTING);
++		if (typeof width === 'number' && width > 0) {
++			this.element.style.setProperty('--command-center-width', `${Math.round(width)}px`);
++			this.element.style.setProperty('--command-center-max-width', 'none');
++		} else {
++			this.element.style.removeProperty('--command-center-width');
++			this.element.style.removeProperty('--command-center-max-width');
++		}
+ 	}
+ 
+ 	private recreateTitle(): void {
+@@ -516,6 +536,8 @@ export class BrowserTitlebarPart extends Part implements ITitlebarPart {
+ 		// Measure in the render phase so DOM reads do not force layout during startup.
+ 		this.titleBarToolBarOverflowScheduler = this._register(new AnimationFrameScheduler(this.rootContainer, () => this.updateTitleBarToolBarOverflow()));
+ 
++		this.updateCommandCenterWidth();
++
+ 		this.leftContent = append(this.rootContainer, $('.titlebar-left'));
+ 		this.centerContent = append(this.rootContainer, $('.titlebar-center'));
+ 		this.rightContent = append(this.rootContainer, $('.titlebar-right'));
+diff --git a/src/vs/workbench/browser/workbench.contribution.ts b/src/vs/workbench/browser/workbench.contribution.ts
+index 8562de17a376d1ebe6ba9d5e9053bb0eacde5d77..0de004f4765e3e88951579566f7fd7c57c70cdcb 100644
+--- a/src/vs/workbench/browser/workbench.contribution.ts
++++ b/src/vs/workbench/browser/workbench.contribution.ts
+@@ -1021,6 +1021,13 @@ const registry = Registry.as<IConfigurationRegistry>(ConfigurationExtensions.Con
+ 					localize({ key: 'window.commandCenter', comment: ['{0}, {1} is a placeholder for a setting identifier.'] }, "Show command launcher together with the window title. This setting only has an effect when {0} is not set to {1}.", '`#window.customTitleBarVisibility#`', '`never`'),
+ 				agentsWindow: { default: false, readOnly: true },
+ 			},
++			'window.commandCenterWidth': {
++				type: 'integer',
++				default: 0,
++				minimum: 0,
++				maximum: 4000,
++				markdownDescription: localize('window.commandCenterWidth', "The width in pixels of the command launcher in the title bar ({0}), for example to show a long window title in full. `0` keeps the default width, which follows the window's width up to 600 pixels. The launcher never takes more than the middle of the title bar.", '`#window.commandCenter#`'),
++			},
+ 			'window.menuBarVisibility': {
+ 				'type': 'string',
+ 				'enum': ['classic', 'visible', 'toggle', 'hidden', 'compact'],

@@ -1,0 +1,16 @@
+{
+  "note": "Selected by the author for this page. A selection is not an approval: publishing needs the person's own approval of the exact plan, in their own terminal.",
+  "approved": [
+    {
+      "file": "evidence/command-center-width.png",
+      "alt": "Two VS Code title bars with the same long window title. Above, the default command launcher is too narrow and the title is cut at both ends. Below, with window.commandCenterWidth set to 800, the launc",
+      "approved": true,
+      "size": 20701,
+      "sha256": "7d75b4655972e8050ae85cebf15c060a6005c5191125b0082ea093f84032cea7",
+      "record": {
+        "content": "a0050631522b860b2938789b07d5ca8048480ef08d5558691e0e0da841acd696",
+        "date": "2026-12-19"
+      }
+    }
+  ]
+}
