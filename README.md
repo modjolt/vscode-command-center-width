@@ -15,6 +15,14 @@ In [VS Code](https://github.com/microsoft/vscode) **1.151.0** the command launch
 
 [69 people asked for this](https://github.com/microsoft/vscode/issues/174616), in a request open since February 2023 (counted on 2026-12-20).
 
+**Get it.** Code - OSS 1.151.0 with this mod, next to your VS Code (your settings and extensions are not touched). On Linux x64:
+
+```bash
+curl -fsSL https://github.com/modjolt/vscode-command-center-width/releases/download/v1/code-oss-command-center-width-linux-x64.tar.gz | tar xz && ./VSCode-linux-x64/code-oss
+```
+
+[All downloads](https://github.com/modjolt/vscode-command-center-width/releases/latest): Linux x64, macOS (Intel; on Apple silicon it runs through Rosetta 2) and Windows x64. It is Code - OSS, not Microsoft's build: no Microsoft branding, telemetry or extension marketplace.
+
 **Asked for in** [vscode #174616](https://github.com/microsoft/vscode/issues/174616).
 
 ## Install
